@@ -1,0 +1,53 @@
+name: Mini Shop Selenium
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selenium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Start Mini Shop
+        run: nohup mvn --batch-mode --no-transfer-progress compile exec:java > app.log 2>&1 &
+
+      - name: Wait for Mini Shop
+        run: |
+          for attempt in {1..60}; do
+            if curl --fail --silent --output /dev/null http://localhost:8080/login; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat app.log
+          exit 1
+
+      - name: Run Selenium tests
+        run: xvfb-run -a mvn --batch-mode --no-transfer-progress test -Pselenium
+
+      - name: Upload Selenium reports and screenshots
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: selenium-reports
+          path: |
+            target/surefire-reports/
+            target/selenium-screenshots/
+            app.log
+          if-no-files-found: warn

@@ -63,10 +63,12 @@ public class ProductPage {
     }
 
     public void search(String keyword) {
+        WebElement currentTable = driver.findElement(By.id("product-table"));
         WebElement box = driver.findElement(By.id("search-input"));
         box.clear();
         box.sendKeys(keyword);
         driver.findElement(By.id("btn-search")).click();
+        wait.until(ExpectedConditions.stalenessOf(currentTable));
         waitForTableReady();
     }
 

@@ -1,9 +1,11 @@
 package com.demo.selenium.tests;
 
 import com.demo.selenium.pages.LoginPage;
+import com.demo.selenium.ScreenshotSupport;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInfo;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 
@@ -22,8 +24,14 @@ public class LoginTest {
     }
 
     @AfterEach
-    void tearDown() {
-        driver.quit();
+    void tearDown(TestInfo testInfo) {
+        if (driver != null) {
+            try {
+                ScreenshotSupport.capture(driver, testInfo);
+            } finally {
+                driver.quit();
+            }
+        }
     }
 
     @Test

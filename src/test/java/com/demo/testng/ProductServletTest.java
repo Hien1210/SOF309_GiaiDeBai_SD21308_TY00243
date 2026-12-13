@@ -23,7 +23,7 @@ public class ProductServletTest {
     private HttpSession session;
     private RequestDispatcher dispatcher;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp() {
         productService = mock(ProductService.class);
         productServlet = new ProductServlet(productService);

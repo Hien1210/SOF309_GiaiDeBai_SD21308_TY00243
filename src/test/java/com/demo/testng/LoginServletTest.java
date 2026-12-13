@@ -20,7 +20,7 @@ public class LoginServletTest {
     private HttpSession session;
     private RequestDispatcher dispatcher;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp() {
         authService = mock(AuthService.class);
         loginServlet = new LoginServlet(authService);

@@ -1,0 +1,46 @@
+name: Mini Shop CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: junit
+            command: mvn --batch-mode --no-transfer-progress test -Pjunit
+          - suite: testng
+            command: mvn --batch-mode --no-transfer-progress test -Ptestng
+          - suite: smoke
+            command: mvn --batch-mode --no-transfer-progress test -Ptestng -Dgroups=smoke
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Run ${{ matrix.suite }} tests
+        run: ${{ matrix.command }}
+
+      - name: Upload ${{ matrix.suite }} reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.suite }}-reports
+          path: target/surefire-reports/
+          if-no-files-found: warn

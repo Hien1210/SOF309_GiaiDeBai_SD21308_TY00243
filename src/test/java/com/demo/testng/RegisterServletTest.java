@@ -17,7 +17,7 @@ public class RegisterServletTest {
     private HttpServletResponse resp;
     private RequestDispatcher dispatcher;
 
-    @BeforeMethod
+    @BeforeMethod(alwaysRun = true)
     public void setUp() {
         authService = mock(AuthService.class);
         registerServlet = new RegisterServlet(authService);

@@ -79,6 +79,20 @@ mvn test -Pselenium
 
 ---
 
-## 5. Tài liệu đi kèm
+## 5. GitHub Actions CI
+
+Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) chạy khi push, mở/cập nhật pull request, hoặc kích hoạt thủ công. Ba lượt chạy độc lập dùng Java 17:
+
+| Lượt chạy | Lệnh Maven | Artifact |
+| :--- | :--- | :--- |
+| JUnit | `mvn test -Pjunit` | `junit-reports` |
+| TestNG đầy đủ | `mvn test -Ptestng` | `testng-reports` |
+| TestNG smoke | `mvn test -Ptestng -Dgroups=smoke` | `smoke-reports` |
+
+Mỗi lượt tải nội dung `target/surefire-reports/` lên Artifacts, kể cả khi test thất bại. Xem kết quả và tải report trong tab **Actions** của lần chạy tương ứng.
+
+Selenium hiện chạy cục bộ theo mục 4; case sửa sản phẩm `TC_SE_06` đang phát hiện lỗi ở ứng dụng.
+
+## 6. Tài liệu đi kèm
 * `BUSINESS_RULES.md`: Đặc tả quy tắc nghiệp vụ chuẩn (dùng cho Gen AI + RAG).
 * `testcase.md`: Khung ghi Test Case chia rõ 3 phần (**JUnit | TestNG | Selenium**).

@@ -13,6 +13,7 @@ tomcat.*/
 
 # IDE
 .idea/
+.smarttomcat/
 *.iml
 .vscode/
 .settings/
